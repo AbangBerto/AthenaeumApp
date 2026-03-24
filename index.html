@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athenaeum Classic | Digital Folio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-feather-alt"></i> Athenaeum</h2>
+            <button class="btn-settings" onclick="bukaHalamanSettings()" title="Pengaturan Visual Klasik">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+        
+        <button class="btn-add-sidebar" onclick="bukaHalamanTambahBuku()">
+            <i class="fas fa-plus"></i> Tambah Buku Baru
+        </button>
+        
+        <ul class="book-list" id="bookList"></ul>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="view-add-book" class="view-section">
+            <div class="section-bg-image"></div>
+            <div class="section-content">
+                <h1>Craft New Folio</h1>
+                <p class="main-tagline">Commit a new book title to your private digital archive.</p>
+                <input type="text" id="inputJudulBuku" placeholder="Volume Title (e.g., Meditations by Marcus Aurelius)">
+                <button class="btn-primary" onclick="simpanBukuBaru()"><i class="fas fa-check"></i> Inscribe to Archive</button>
+            </div>
+        </div>
+
+        <div id="view-book-list" class="view-section">
+            <div class="section-bg-image"></div>
+            <div class="section-content">
+                <div class="header-flex">
+                    <div>
+                        <h1 id="judulBukuList">Volume Title</h1>
+                        <p style="color: #7f7a6b; margin: 8px 0 0 0;" id="infoTotalCatatan">0 Fragments inscribed</p>
+                    </div>
+                    <button class="btn-primary" onclick="bukaHalamanEditor(-1)"><i class="fas fa-pencil-alt"></i> Inscribe Fragment</button>
+                </div>
+                <div class="notes-list" id="notesContainer"></div>
+            </div>
+        </div>
+
+        <div id="view-note-editor" class="view-section">
+            <div class="section-bg-image"></div>
+            <div class="section-content">
+                <div class="back-link" onclick="bukaDaftarCatatan(activeBook)">← Back to Volume</div>
+                <h1 id="editorTitle" style="margin-top:0;">Inscribe New Fragment</h1>
+                <div style="display: flex; gap: 16px;">
+                    <input type="text" id="inputBab" placeholder="Section / Chapter">
+                    <input type="text" id="inputHalaman" placeholder="Page(s)">
+                </div>
+                <textarea id="inputIsi" placeholder="Inscribe your summary..."></textarea>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button class="btn-secondary" onclick="bukaDaftarCatatan(activeBook)">Discard</button>
+                    <button class="btn-primary" onclick="simpanCatatan()" id="btnSimpanCatatan"><i class="fas fa-quill-ink"></i> Commit Fragment</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-note-reader" class="view-section">
+            <div class="section-bg-image"></div>
+            <div class="section-content">
+                <div class="back-link" onclick="bukaDaftarCatatan(activeBook)">← Back to Volume</div>
+                <div><span class="reader-meta" id="readerMeta"></span></div>
+                <div class="reader-content" id="readerContent"></div>
+                <div class="action-bar">
+                    <button class="btn-danger-outline" onclick="hapusCatatan()"><i class="fas fa-trash-alt"></i> Obliterate Fragment</button>
+                    <button class="btn-primary" onclick="editCatatanAktif()"><i class="fas fa-feather"></i> Modify Fragment</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-settings" class="view-section">
+            <div class="section-bg-image"></div>
+            <div class="section-content">
+                <div class="back-link" onclick="kembaliKeHalamanSebelumnya()">← Kembali</div>
+                <h1>Classic Folio Settings</h1>
+                <p class="main-tagline">Personalize the visual atmosphere.</p>
+                <div class="setting-item">
+                    <h3>Atmosfer Latar Belakang Kertas</h3>
+                    <div class="image-upload-zone" onclick="triggerImageUpload()">
+                        <i class="fas fa-image"></i>
+                        <p>Klik untuk upload gambar latar</p>
+                    </div>
+                    <input type="file" id="inputBgImage" accept="image/jpeg, image/png, image/webp">
+                    <div class="preview-bg-container" id="previewBgContainer">
+                        <img src="" class="preview-bg-img" id="previewBgImg">
+                        <div>
+                            <p style="margin:0; font-weight:700;">Gambar Latar Aktif</p>
+                            <button class="btn-danger-outline" onclick="hapusGambarLatar()" style="padding: 6px 12px; margin-top:5px;">🗑️ Hapus Gambar</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: right; margin-top: 40px;">
+                    <button class="btn-primary" onclick="kembaliKeHalamanSebelumnya()"><i class="fas fa-save"></i> Selesai & Simpan</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
